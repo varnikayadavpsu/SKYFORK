@@ -8,7 +8,7 @@
 
 ![Stage](https://img.shields.io/badge/Nittany%20AI%20Challenge-Prototype%20Round-1E407C)
 ![School](https://img.shields.io/badge/Penn%20State-2026-041E42)
-![AI for Good](https://img.shields.io/badge/AI%20for%20Good-Education%20%7C%20Public%20Safety-2ea44f)
+![Focus area](https://img.shields.io/badge/focus%20area-Other%3A%20aviation%20safety%20%2B%20ATC%20training-2ea44f)
 ![Simulator](https://img.shields.io/badge/physics%20referee-BlueSky%20(TU%20Delft)-0b7285)
 ![Agents](https://img.shields.io/badge/agents-Gemini-8E75B2)
 
@@ -33,7 +33,7 @@
 1. [At a glance](#at-a-glance)
 2. [Submission summary](#submission-summary) (problem, MVP use case, data, technology)
 3. [The problem](#the-problem)
-4. [Who it serves and why it is AI for good](#who-it-serves-and-why-it-is-ai-for-good)
+4. [Who it serves and why it matters](#who-it-serves-and-why-it-matters)
 5. [Run the prototype](#run-the-prototype) (Gemini agents + BlueSky, live)
 6. [How it works](#how-it-works)
 7. [System architecture](#system-architecture)
@@ -59,7 +59,7 @@
 |---|---|
 | **What** | A team of AI agents around one shared 3D picture of the airspace, with a physics simulator as referee |
 | **Who it helps** | Air traffic controllers (live advice) and controller trainees (realistic, scored, adaptive practice) |
-| **AI for good area** | **Education** (training controllers during a national shortage) and **public safety** (preventing runway and airborne conflicts) |
+| **Focus area** | **Other: aviation safety and air traffic controller training** (preventing runway and airborne conflicts, and realistic practice for trainees during a national controller shortage) |
 | **Core idea** | Agents *propose* rescue plans; a physics simulator *decides* which are actually safe, across nine possible futures |
 | **Key promise** | No plan reaches a human unless it survived the physics, and Skyfork never talks to a pilot |
 | **Competition** | Nittany AI Challenge (Penn State), prototype round · due Fri Dec 11, 2026, 12:00 p.m. ET |
@@ -162,13 +162,13 @@ flowchart LR
 
 ---
 
-## Who it serves and why it is AI for good
+## Who it serves and why it matters
 
 | Area | How Skyfork helps |
 |---|---|
-| **Education** | Gives controller trainees unlimited, realistic, physics-scored practice on stacked crises, adapted to each person's weakest skill, during a national controller shortage |
-| **Public safety (humanitarian)** | Flags runway incursions and loss-of-separation risks early, and only shows plans that a simulator has proven safe |
-| **Environment (secondary)** | Comparing plans on added delay and diversions also exposes extra holding and fuel burn, which a future version can report directly |
+| **Controller training** | Gives controller trainees unlimited, realistic, physics-scored practice on stacked crises, adapted to each person's weakest skill, during a national controller shortage |
+| **Aviation safety** | Flags runway incursions and loss-of-separation risks early, and only shows plans that a simulator has proven safe |
+| **Fuel and emissions (secondary)** | Comparing plans on added delay and diversions also exposes extra holding and fuel burn, which a future version can report directly |
 
 **Users we are designing for:** controller trainees, training instructors, and (later) certified tower and approach controllers. **Who benefits downstream:** passengers and crews, through fewer conflicts and better-handled disruptions.
 
