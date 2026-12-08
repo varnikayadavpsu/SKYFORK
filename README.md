@@ -32,21 +32,22 @@
 2. [Submission summary](#submission-summary) (problem, MVP use case, data, technology)
 3. [The problem](#the-problem)
 4. [Who it serves and why it is AI for good](#who-it-serves-and-why-it-is-ai-for-good)
-5. [How it works](#how-it-works)
-6. [System architecture](#system-architecture)
-7. [The agent team](#the-agent-team)
-8. [The physics referee and parallel futures](#the-physics-referee-and-parallel-futures)
-9. [Two modes: advisory and training](#two-modes-advisory-and-training)
-10. [Walkthrough: the demo scenario](#walkthrough-the-demo-scenario)
-11. [How Skyfork differs from today's tools](#how-skyfork-differs-from-todays-tools)
-12. [User experience and accessibility](#user-experience-and-accessibility)
-13. [Ethics, safety and responsible use](#ethics-safety-and-responsible-use)
-14. [Feasibility and roadmap](#feasibility-and-roadmap)
-15. [Limitations and how we measure success](#limitations-and-how-we-measure-success)
-16. [The prototype video](#the-prototype-video)
-17. [What is real and what is demo](#what-is-real-and-what-is-demo)
-18. [Team](#team)
-19. [Sources and credits](#sources-and-credits)
+5. [Run the prototype](#run-the-prototype) (Gemini agents + BlueSky, live)
+6. [How it works](#how-it-works)
+7. [System architecture](#system-architecture)
+8. [The agent team](#the-agent-team)
+9. [The physics referee and parallel futures](#the-physics-referee-and-parallel-futures)
+10. [Two modes: advisory and training](#two-modes-advisory-and-training)
+11. [Walkthrough: the demo scenario](#walkthrough-the-demo-scenario)
+12. [How Skyfork differs from today's tools](#how-skyfork-differs-from-todays-tools)
+13. [User experience and accessibility](#user-experience-and-accessibility)
+14. [Ethics, safety and responsible use](#ethics-safety-and-responsible-use)
+15. [Feasibility and roadmap](#feasibility-and-roadmap)
+16. [Limitations and how we measure success](#limitations-and-how-we-measure-success)
+17. [The prototype video](#the-prototype-video)
+18. [What is real and what is demo](#what-is-real-and-what-is-demo)
+19. [Team](#team)
+20. [Sources and credits](#sources-and-credits)
 
 ---
 
@@ -166,6 +167,12 @@ flowchart LR
 | **Environment (secondary)** | Comparing plans on added delay and diversions also exposes extra holding and fuel burn, which a future version can report directly |
 
 **Users we are designing for:** controller trainees, training instructors, and (later) certified tower and approach controllers. **Who benefits downstream:** passengers and crews, through fewer conflicts and better-handled disruptions.
+
+---
+
+## Run the prototype
+
+The working core lives in [`prototype/`](prototype/). Gemini agents write rescue plans, BlueSky flies every plan, the plans are re-flown across 9 storm futures, and Gemini explains the verified result. See [prototype/README.md](prototype/README.md) to run it in about 2 minutes.
 
 ---
 
@@ -602,6 +609,7 @@ flowchart LR
 
 | Real and sourced | Illustrative (prototype scenario) |
 |---|---|
+| The live run in [`prototype/`](prototype/): Gemini plans flown and scored in BlueSky |  |
 | The facts in [The problem](#the-problem) | The Newark storm scenario |
 | The news excerpts (short and credited) | All callsigns (NOVA 412, SKY 214, KESTREL 88, VEGA 31, ORION 1204, LYRA 509, RESCUE 35) |
 | BlueSky, OpenSky, NOAA and Gemini as real tools and data sources | The LIBBY hold and the 14-minute projection |
@@ -616,10 +624,10 @@ The LaGuardia controller audio and wreck close-ups were left out of the video on
 
 ## Team
 
-| Name | |
-|---|---|
-| **Varnika Yadav** | [@varnikayadavpsu](https://github.com/varnikayadavpsu) |
-| **Anant Patel** | Contributor |
+| Name | Role | What they own |
+|---|---|---|
+| **Anant Patel** | Team lead | Sets direction and keeps the team on schedule through each phase. Leads the problem research: aviation incident reports, FAA delay data and the controller-workload literature, and turns them into the facts the product is built on. Owns data analysis and the backend data pipeline (traffic and weather feeds into the scenario engine), and leads the pitch, the video and the presentation. |
+| **Varnika Yadav** ([@varnikayadavpsu](https://github.com/varnikayadavpsu)) | Technical lead | Owns the build end to end: system design and planning, the AI engineering of the Gemini agent team, the simulation and separation algorithms with the BlueSky referee, full-stack development, the frontend layout of the controller and trainee views, and the GitHub repository. |
 
 Penn State · Nittany AI Challenge 2026
 
