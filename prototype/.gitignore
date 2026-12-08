@@ -1,0 +1,6 @@
+.env
+out/
+__pycache__/
+.venv/
+skyfork_voice_v6/
+skyfork_voice_v6.zip

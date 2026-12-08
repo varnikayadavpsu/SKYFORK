@@ -1,0 +1,96 @@
+{
+  "name": "EWR storm on final + fuel emergency (prototype scenario)",
+  "note": "Illustrative scenario with fictional callsigns. Geometry is approximate, built around Newark (EWR) runway 4R.",
+  "airport": {
+    "icao": "KEWR",
+    "lat": 40.6925,
+    "lon": -74.1687
+  },
+  "runway": {
+    "name": "4R",
+    "threshold": [
+      40.676,
+      -74.1845
+    ],
+    "heading": 40,
+    "faf": [
+      40.62,
+      -74.244
+    ],
+    "faf_alt_ft": 1900
+  },
+  "hold_fix": {
+    "name": "LIBBY",
+    "lat": 40.865,
+    "lon": -74.43,
+    "inbound_heading": 130
+  },
+  "divert": {
+    "icao": "KPHL",
+    "lat": 39.8719,
+    "lon": -75.2411
+  },
+  "storm": {
+    "name": "Cell 1",
+    "center": [
+      40.4987,
+      -74.378
+    ],
+    "radius_nm": 5.5,
+    "moving_to_deg": 40,
+    "speed_kt": 25,
+    "max_dbz": 58,
+    "tops_ft": 38000
+  },
+  "minima": {
+    "horizontal_nm": 3.0,
+    "vertical_ft": 1000,
+    "fuel_reserve_min": 10
+  },
+  "aircraft": [
+    {
+      "callsign": "ORION1204",
+      "type": "A321",
+      "alt_ft": 5000,
+      "speed_kt": 210,
+      "fuel_min": 22,
+      "note": "lowest in the stack"
+    },
+    {
+      "callsign": "SKY214",
+      "type": "B738",
+      "alt_ft": 6000,
+      "speed_kt": 210,
+      "fuel_min": 48
+    },
+    {
+      "callsign": "NOVA412",
+      "type": "A320",
+      "alt_ft": 7000,
+      "speed_kt": 210,
+      "fuel_min": 41
+    },
+    {
+      "callsign": "KESTREL88",
+      "type": "E75L",
+      "alt_ft": 8000,
+      "speed_kt": 210,
+      "fuel_min": 55
+    },
+    {
+      "callsign": "VEGA31",
+      "type": "B739",
+      "alt_ft": 9000,
+      "speed_kt": 210,
+      "fuel_min": 63
+    }
+  ],
+  "chaos_candidates": [
+    "Fuel emergency at the bottom of the holding stack",
+    "Storm cell speeds up to 35 kt",
+    "Second cell forms on the final approach",
+    "Radio frequency congestion for 2 minutes",
+    "Runway 4R closes for debris"
+  ],
+  "sim_minutes": 25
+}
