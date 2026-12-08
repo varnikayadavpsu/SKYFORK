@@ -14,7 +14,7 @@
 
 <img src="docs/images/hero.jpg" alt="Skyfork end card: See every future. Then fly the safe one." width="820">
 
-**[▶ Watch the prototype video (4:23)](#the-prototype-video)**
+**[▶ Watch the prototype video on YouTube (4:23)](https://www.youtube.com/watch?v=-Xq9MSOe9V8)**
 
 </div>
 
@@ -62,6 +62,7 @@
 | **Focus area** | **Other: aviation safety and air traffic controller training** (preventing runway and airborne conflicts, and realistic practice for trainees during a national controller shortage) |
 | **Core idea** | Agents *propose* rescue plans; a physics simulator *decides* which are actually safe, across nine possible futures |
 | **Key promise** | No plan reaches a human unless it survived the physics, and Skyfork never talks to a pilot |
+| **Video** | [Skyfork prototype video on YouTube (4:23)](https://www.youtube.com/watch?v=-Xq9MSOe9V8) |
 | **Competition** | Nittany AI Challenge (Penn State), prototype round · due Fri Dec 11, 2026, 12:00 p.m. ET |
 
 ---
@@ -593,7 +594,9 @@ flowchart LR
 
 **Skyfork v6** · 4:23 · 1080p · fast narration, ATC radio calls, an original score and English subtitles.
 
-**Watch:** *link added after upload*
+**Watch:** [youtube.com/watch?v=-Xq9MSOe9V8](https://www.youtube.com/watch?v=-Xq9MSOe9V8)
+
+<a href="https://www.youtube.com/watch?v=-Xq9MSOe9V8"><img src="docs/images/video-thumbnail.jpg" alt="Skyfork prototype video on YouTube: See every future. Then fly the safe one." width="720"></a>
 
 | Time | Scene | What you see |
 |---|---|---|
