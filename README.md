@@ -12,7 +12,9 @@
 ![Simulator](https://img.shields.io/badge/physics%20referee-BlueSky%20(TU%20Delft)-0b7285)
 ![Agents](https://img.shields.io/badge/agents-Gemini-8E75B2)
 
-<img src="docs/images/hero.jpg" alt="Skyfork title card: See every future. Then fly the safe one." width="820">
+<img src="docs/images/hero.jpg" alt="Skyfork end card: See every future. Then fly the safe one." width="820">
+
+**[▶ Watch the prototype video (4:23)](#the-prototype-video)**
 
 </div>
 
@@ -20,8 +22,8 @@
 > Skyfork advises. It never transmits. A human controller makes every call.
 
 <div align="center">
-<img src="docs/images/demo.gif" alt="Animated demo: nine storm futures are simulated for Plans B and C, then the recommendation card appears" width="720">
-<br><sub>Nine storm futures are flown for each surviving plan, then the controller gets a four-step recommendation. Illustrative prototype scenario.</sub>
+<img src="docs/images/demo.gif" alt="Animated demo: BlueSky rejects Plan C at 0.49 nm, Plan B passes all nine storm futures, then the recommendation appears" width="720">
+<br><sub>From the video: BlueSky rejects Plan C at 0.49 nm separation, Plan B is flown across nine storm futures and passes all nine, and the controller gets the advice. The numbers come from a real prototype run.</sub>
 </div>
 
 ---
@@ -60,7 +62,7 @@
 | **AI for good area** | **Education** (training controllers during a national shortage) and **public safety** (preventing runway and airborne conflicts) |
 | **Core idea** | Agents *propose* rescue plans; a physics simulator *decides* which are actually safe, across nine possible futures |
 | **Key promise** | No plan reaches a human unless it survived the physics, and Skyfork never talks to a pilot |
-| **Competition** | Nittany AI Challenge (Penn State), prototype round · due Fri Dec 11, 2026, 5 p.m. ET |
+| **Competition** | Nittany AI Challenge (Penn State), prototype round · due Fri Dec 11, 2026, 12:00 p.m. ET |
 
 ---
 
@@ -154,6 +156,8 @@ flowchart LR
     style X fill:#3b1010,color:#fff,stroke:#ff6b6b
 ```
 
+<div align="center"><img src="docs/images/who-it-hits.jpg" alt="Who does this hit: 44,000 flights a day, millions of passengers, about 11,000 certified controllers against a target of 12,563" width="720"></div>
+
 **They stack up.** And they are untangled with tools built decades ago.
 
 ---
@@ -173,6 +177,18 @@ flowchart LR
 ## Run the prototype
 
 The working core lives in [`prototype/`](prototype/). Gemini agents write rescue plans, BlueSky flies every plan, the plans are re-flown across 9 storm futures, and Gemini explains the verified result. See [prototype/README.md](prototype/README.md) to run it in about 2 minutes.
+
+<div align="center"><img src="docs/images/live-run.jpg" alt="Screen recording of the live prototype run: Plan A and Plan C rejected, Plan B 9/9, end to end in 83 seconds" width="820"><br><sub>The live run as shown in the video (<code>out/run-20261208-115824.json</code>, Gemini 3.5 Flash + BlueSky 1.1).</sub></div>
+
+**What that run measured** (KEWR storm on final + fuel emergency, 25 simulated minutes per plan):
+
+| Plan | Written by Gemini for | BlueSky result | Why |
+|---|---|---|---|
+| **A** | Minimum delay: land all five, 3 min apart | ✘ **Rejected** | Flies through the storm cell: SKY214 130 s, KESTREL88 40 s, VEGA31 100 s |
+| **B** | Fuel first: ORION1204 lands now via the FAF, SKY214 vectored heading 120, the rest hold | ✔ **Pass, 9 / 9 futures** | 0 s in the storm, 1,000 ft+ vertical separation throughout; ORION1204 lands T+5.5 with 16.5 min of fuel, SKY214 lands T+9.1 |
+| **C** | Lowest workload: ORION1204 lands, the other four divert to KPHL | ✘ **Rejected** | Separation falls to 0.49 nm (minimum 3 nm): NOVA412 and KESTREL88 at T+2 min, both climbing |
+
+The whole run, from weather briefing to written advice, took **83 seconds**.
 
 ---
 
@@ -264,38 +280,37 @@ The dotted loop is the adaptive part: a trainee's weak skills feed the chaos age
 
 ## The agent team
 
-Seven agents share one picture. In the interface each has a live activity line, and the active one is highlighted.
+Seven agents share one picture. In the interface each has a live activity line, the active one is highlighted, and an **agent bus** along the bottom shows the messages they pass to each other. Radio calls appear as a live waveform with a transcript.
 
 | # | Agent | Watches | Example output from the demo |
 |---|---|---|---|
 | 01 | **Weather** | Radar → 3D cell, track, tops | Core 58 dBZ, tops FL380, moving 25 kt; *cell reaches final 4R in 14 min* |
-| 02 | **Traffic** | Holding stack, fuel, time to wait | LIBBY hold: VEGA 31 at 10,000 ft with 33 min of fuel; ORION 1204 at 6,000 ft with 22 min |
+| 02 | **Traffic** | Holding stack, fuel, time to wait | LIBBY hold, 5,000–9,000 ft: VEGA 31 at 9,000 ft with 63 min of fuel; ORION 1204 at 5,000 ft with 22 min, only 12 above reserve |
 | 03 | **Surface** | Runways, vehicles, incursions | RWY 4L closed by NOTAM; arrivals on 4R only (44 → 26 per hour); RESCUE 35 crossing 4R with LYRA 509 on final |
 | 04 | **Chaos** | Everything above | Ranks candidate crises by likelihood and injects the most plausible one |
-| 05 | **Rescue ×3** | The crisis | Three plans: least delay, fuel safety, lowest workload |
+| 05 | **Rescue ×3** | The crisis | Three plans: minimum delay, fuel first, lowest workload |
 | 06 | **Referee** | Every plan | BlueSky physics check: separation, fuel reserve, runway use |
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/weather-agent.jpg" alt="Weather agent card with storm intensity, tops and projected arrival on final"><br><sub><b>Weather agent:</b> the storm as nested reflectivity shells, with tops and a projected track.</sub></td>
-<td width="50%"><img src="docs/images/traffic-agent.jpg" alt="Traffic agent showing the LIBBY holding stack with fuel per aircraft"><br><sub><b>Traffic agent:</b> the LIBBY holding stack with altitude and fuel for each aircraft.</sub></td>
+<td width="50%"><img src="docs/images/weather-agent.jpg" alt="Weather agent: 58 dBZ core, tops FL380, 25 kt, reaching final 4R in 14 minutes"><br><sub><b>Weather agent:</b> the storm as radar returns and reflectivity shells, with tops, motion and a projected track onto final 4R.</sub></td>
+<td width="50%"><img src="docs/images/radio-call.jpg" alt="Traffic agent with the LIBBY holding stack, fuel against reserve, and an ATC radio call with waveform"><br><sub><b>Traffic agent:</b> the LIBBY stack with fuel against the 10-minute reserve, while an approach radio call plays as a waveform with a transcript.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/runway-incursion.jpg" alt="Surface agent counting down a runway incursion between LYRA 509 and RESCUE 35"><br><sub><b>Surface agent:</b> a fire truck crossing 4R while a jet is on final. The conflict is flagged with a countdown, and resolved when RESCUE 35 holds short with 38 s to spare.</sub></td>
-<td width="50%"><img src="docs/images/chaos-agent.jpg" alt="Chaos agent listing candidate crises with likelihoods"><br><sub><b>Chaos agent:</b> candidate crises ranked by likelihood.</sub></td>
+<td width="50%"><img src="docs/images/chaos-agent.jpg" alt="Chaos agent listing candidate crises with likelihoods and injecting a fuel emergency"><br><sub><b>Chaos agent:</b> candidate crises ranked by likelihood; the top one is injected as a MAYDAY.</sub></td>
 </tr>
 </table>
 
-**Chaos agent's candidate crises in the demo:**
+**Chaos agent's candidate crises in the live run** (Gemini output):
 
 | Candidate crisis | Likelihood |
 |---|---|
-| Fuel emergency, bottom of stack | 0.18 |
-| Go-around into the cell | 0.12 |
-| Second cell forms on final | 0.09 |
-| Frequency congestion | 0.07 |
-| Comms outage, sector 2 | 0.04 |
-| Bird strike on departure | 0.03 |
+| Fuel emergency at the bottom of the holding stack | 0.85 |
+| Radio frequency congestion for 2 minutes | 0.65 |
+| Storm cell speeds up to 35 kt | 0.40 |
+| Second cell forms on the final approach | 0.30 |
+| Runway 4R closes for debris | 0.15 |
 
 It injects the top one: **ORION 1204 declares MAYDAY, minimum fuel, 22 minutes remaining.**
 
@@ -319,11 +334,11 @@ sequenceDiagram
     T-->>C: fuel and wait budget per aircraft
     P->>S: runway and vehicle positions
     S-->>C: 4L closed, truck crossing 4R
-    C->>R: inject "fuel emergency, bottom of stack" (0.18)
+    C->>R: inject "fuel emergency, bottom of stack" (0.85)
     R->>B: Plans A, B, C
-    B-->>R: A rejected, 2.1 nm, below 3.0 nm
-    B->>B: replay B and C across 9 futures
-    B-->>H: B 8/9 · C 9/9 with 2 diversions
+    B-->>R: A rejected (storm cell), C rejected (0.49 nm)
+    B->>B: re-fly B across 9 storm futures
+    B-->>H: B passes 9/9, explained in plain language
     H->>H: accepts, modifies or ignores, then transmits
     Note over H: Skyfork never transmits
 ```
@@ -332,61 +347,55 @@ sequenceDiagram
 
 ## The physics referee and parallel futures
 
-Large language models are good at proposing ideas and bad at guaranteeing physics. Skyfork separates the two jobs: **Gemini agents propose. BlueSky decides.**
+Large language models are good at proposing ideas and bad at guaranteeing physics. Skyfork separates the two jobs: **Gemini agents propose. BlueSky decides.** Every number below is from the live run.
 
-| Plan | Rescue agent priority | Idea |
+| Plan | Rescue agent priority | What Gemini wrote |
 |---|---|---|
-| **A** | Least delay | Sequence by time |
-| **B** | Fuel safety | Vector south of the cell |
-| **C** | Lowest workload | Divert two flights |
+| **A** | Minimum delay | Land all five, released 3 minutes apart, joining a short final |
+| **B** | Fuel first | ORION1204 lands now via the FAF at 5,000 ft; SKY214 at T+3 flies heading 120 for 2 min at 4,000 ft, then joins; NOVA412, KESTREL88 and VEGA31 hold at 7,000 / 8,000 / 9,000 ft |
+| **C** | Lowest workload | ORION1204 lands; the other four divert to Philadelphia (KPHL), climbing to 12,000–18,000 ft |
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/physics-referee.jpg" alt="Physics referee showing Plan A minimum separation 2.1 nm against 3.0 nm required, rejected"><br><sub><b>Plan A</b> is replayed at 40× speed. Separation falls to <b>2.1 nm</b>, below the 3.0 nm required: <b>rejected</b>, even though fuel and runway checks pass.</sub></td>
-<td width="50%"><img src="docs/images/parallel-futures.jpg" alt="Nine storm futures grid with Plan B passing 8 of 9 and Plan C passing 9 of 9"><br><sub><b>Parallel futures:</b> Plan B holds in 8 of 9, failing only if the cell shifts south. Plan C holds in 9 of 9 at the cost of two diversions.</sub></td>
+<td width="50%"><img src="docs/images/rescue-plans.jpg" alt="Three rescue agents propose Plans A, B and C, drawn over the airspace"><br><sub><b>Three rescue agents</b> answer the crisis at once, each with a different priority.</sub></td>
+<td width="50%"><img src="docs/images/physics-referee.jpg" alt="Physics referee replaying Plan A: three jets inside the storm cell, 130 s, 40 s and 100 s; Plan A rejected"><br><sub><b>Plan A</b> lands everyone fast but flies three jets through the cell (130 s, 40 s, 100 s): <b>rejected</b>.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/plan-c-rejected.jpg" alt="Physics referee replaying Plan C: NOVA 412 and KESTREL 88 diverting and climbing to 0.49 nm; Plan C rejected"><br><sub><b>Plan C</b> diverts four aircraft, and two of them climb within <b>0.49 nm</b> of each other (minimum 3 nm): <b>rejected</b>.</sub></td>
+<td width="50%"><img src="docs/images/parallel-futures.jpg" alt="Nine storm futures grid with Plan B passing all nine"><br><sub><b>Parallel futures:</b> the survivor, Plan B, is flown again across nine versions of the storm and passes all nine.</sub></td>
 </tr>
 </table>
 
 ```mermaid
 flowchart LR
-    A["Plan A<br/>least delay"] --> BS{"BlueSky"}
-    B["Plan B<br/>fuel safety"] --> BS
-    C["Plan C<br/>low workload"] --> BS
-    BS -->|"2.1 nm, below 3.0 nm"| AX["A rejected"]
-    BS -->|"passes"| BF["B: 9 futures"]
-    BS -->|"passes"| CF["C: 9 futures"]
-    BF --> BR["8 / 9 hold<br/>min sep 3.7 nm"]
-    CF --> CR["9 / 9 hold<br/>min sep 5.1 nm"]
+    A["Plan A<br/>minimum delay"] --> BS{"BlueSky<br/>25 min each"}
+    B["Plan B<br/>fuel first"] --> BS
+    C["Plan C<br/>lowest workload"] --> BS
+    BS -->|"storm cell 130 s / 40 s / 100 s"| AX["A rejected"]
+    BS -->|"0.49 nm, below 3 nm"| CX["C rejected"]
+    BS -->|"passes"| BF["B: 9 storm futures"]
+    BF --> BR["9 / 9 hold<br/>0 s in storm"]
 
     style AX fill:#5c0b0b,color:#fff
-    style BR fill:#5c4a0b,color:#fff
-    style CR fill:#0d3a1f,color:#fff
+    style CX fill:#5c0b0b,color:#fff
+    style BR fill:#0d3a1f,color:#fff
 ```
 
-**The nine futures** perturb the storm so a plan that only works in the expected case is exposed:
+**The nine futures** perturb the storm so a plan that only works in the expected case is exposed (labels from [`referee.py`](prototype/skyfork/referee.py)):
 
-| # | Future | Plan B (vector south) | Plan C (divert two) |
-|---|---|---|---|
-| 1 | Base forecast | ✔ 3.7 nm | ✔ 5.1 nm |
-| 2 | Cell 20% faster | ✔ 3.7 nm | ✔ 5.1 nm |
-| 3 | Cell 30% slower | ✔ 3.7 nm | ✔ 5.1 nm |
-| 4 | Stronger core | ✔ 3.7 nm | ✔ 5.1 nm |
-| 5 | Weaker core | ✔ 3.7 nm | ✔ 5.1 nm |
-| 6 | Shifted north | ✔ 3.7 nm | ✔ 5.1 nm |
-| 7 | Shifted south | ✘ 2.6 nm | ✔ 5.1 nm |
-| 8 | Faster + north | ✔ 3.7 nm | ✔ 5.1 nm |
-| 9 | New cell west | ✔ 3.7 nm | ✔ 5.1 nm |
-
-**The trade-off, shown before anyone chooses:**
-
-| | Plan B | Plan C |
+| # | Future | Plan B |
 |---|---|---|
-| Robustness | 8/9 | 9/9 |
-| Diversions | 0 | 2 |
-| Added delay | +9 min | +4 min |
-| Controller workload | Medium | Low |
+| 1 | Base forecast | ✔ |
+| 2 | Cell 20% faster | ✔ |
+| 3 | Cell 25% slower | ✔ |
+| 4 | Stronger, 20% wider | ✔ |
+| 5 | Shifted 2 nm north | ✔ |
+| 6 | Shifted 2 nm south | ✔ |
+| 7 | Faster and shifted east | ✔ |
+| 8 | Weakening, 20% smaller | ✔ |
+| 9 | Slower and shifted north | ✔ |
 
-Plan B keeps every flight landing at Newark but fails in one future. Plan C never fails but sends two flights elsewhere. Skyfork does not hide that trade-off; it puts it in front of the human who owns the decision, with a trigger for switching.
+In every future Plan B spends 0 s in the storm and keeps at least 1,000 ft of vertical separation. ORION1204 lands at T+5.5 min with 16.5 min of fuel left, and SKY214 at T+9.1 with 38.9 min. When more than one plan survives, Skyfork puts the trade-offs (pass count, diversions, delay, workload) in front of the human who owns the decision.
 
 ---
 
@@ -394,17 +403,18 @@ Plan B keeps every flight landing at Newark but fails in one future. Plan C neve
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/recommendation.jpg" alt="Recommendation card with four steps, confidence 0.91, and Accept, Modify, View proof buttons"><br><sub><b>Advisory mode:</b> a four-step recommendation with confidence 0.91. Every step links to its proof. The controller decides.</sub></td>
-<td width="50%"><img src="docs/images/trainee-debrief.jpg" alt="Trainee debrief scoring 68 out of 100 with separation, delay, fuel margin and reaction time"><br><sub><b>Training mode:</b> trainee #07 scores 68/100 against the verified best. The next scenario targets their weakest skill.</sub></td>
+<td width="50%"><img src="docs/images/recommendation.jpg" alt="Recommendation card with three steps from the live run, ORION 1204 landing at T+5.5 with 16.5 min of fuel, and Accept, Modify, View proof buttons"><br><sub><b>Advisory mode:</b> the verified plan in three steps, written from the measured numbers. Every step links to its proof. The controller decides.</sub></td>
+<td width="50%"><img src="docs/images/trainee-debrief.jpg" alt="Trainee debrief scoring 68 out of 100 with separation, delay, fuel margin and reaction time"><br><sub><b>Training mode (concept):</b> trainee #07 scores 68/100 against the verified best. The next scenario targets their weakest skill. Illustrative.</sub></td>
 </tr>
 </table>
 
-**The recommendation in the demo** (confidence 0.91):
+**The advice from the live run** (Plan B, verified in 9 of 9 futures):
 
-1. **Hold RESCUE 35 short of 4R.** Runway clears in 40 s.
-2. **ORION 1204 lands first on 4R.** Priority; lands with 19 min of fuel.
-3. **Vector the stack south of the cell.** Plan B, holds in 8 of 9 futures.
-4. **Backup: divert KESTREL 88 and VEGA 31.** Switch to Plan C if the cell exceeds 32 kt.
+1. **ORION1204 lands now** via the FAF at 5,000 ft (lands T+5.5 with 16.5 min of fuel).
+2. **At T+3, SKY214 flies heading 120** for 2 min at 4,000 ft, then joins a short final (lands T+9.1).
+3. **NOVA412, KESTREL88 and VEGA31 hold** at 7,000, 8,000 and 9,000 ft.
+
+Gemini's explainer adds why: Plan B passed all 9 storm futures with 0 storm seconds, whereas Plan A exposed SKY214 to 130 seconds of storm and Plan C breached separation down to 0.49 nm.
 
 | | Advisory mode | Training mode |
 |---|---|---|
@@ -445,19 +455,19 @@ Next scenario, generated by the chaos agent from this weakest skill: **Separatio
 
 ## Walkthrough: the demo scenario
 
-*An illustrative Newark (KEWR) crisis used in the prototype video.*
+*The Newark (KEWR) crisis used in the prototype and the video. The scenario is illustrative; the plans, rejections and futures come from the live run.*
 
 ```mermaid
 timeline
     title One stacked crisis at Newark
     Weather : Storm cell tracking onto final 4R : reaches final in 14 min, tops FL380, 25 kt
-    Traffic : Five aircraft in the LIBBY hold : fuel tracked per aircraft
-    Surface : Runway 4L closed, arrivals on 4R only : RESCUE 35 crossing 4R with LYRA 509 on final, held short with 38 s to spare
+    Traffic : Five aircraft in the LIBBY hold, 5,000 to 9,000 ft : fuel tracked against reserve
+    Surface : Runway 4L closed, arrivals on 4R only : RESCUE 35 crossing 4R with LYRA 509 on final, flagged 38 s out and held short
     Chaos : ORION 1204 declares MAYDAY : minimum fuel, 22 min remaining
-    Rescue : Plans A, B, C proposed
-    Referee : Plan A flown in BlueSky : 2.1 nm separation, rejected
-    Futures : B holds 8 of 9 : C holds 9 of 9 with 2 diversions
-    Decision : Recommendation, confidence 0.91 : the controller decides
+    Rescue : Plans A, B, C proposed by Gemini
+    Referee : A rejected, flies through the storm : C rejected, 0.49 nm separation
+    Futures : B holds in 9 of 9 storm futures
+    Decision : Plain-language advice : the controller decides
 ```
 
 ---
@@ -504,7 +514,7 @@ flowchart TD
     P1["Never transmits<br/>advice only; humans talk to pilots"]
     P2["Physics before trust<br/>no plan shown unless BlueSky passed it"]
     P3["Proof one tap away<br/>every step is checkable"]
-    P4["Uncertainty shown<br/>8 of 9 is more honest than 'safe'"]
+    P4["Uncertainty shown<br/>pass counts across 9 futures, not 'safe'"]
     P5["Training first<br/>the lowest-risk place to deploy"]
 ```
 
@@ -581,27 +591,31 @@ flowchart LR
 
 ## The prototype video
 
-**Skyfork v5** · 4:59 · 1080p (720p preview) · narration with burned-in captions, dramatised radio calls and an original score.
+**Skyfork v6** · 4:23 · 1080p · fast narration, ATC radio calls, an original score and English subtitles.
 
-| Time (approx.) | Scene | What you see |
+**Watch:** *link added after upload*
+
+| Time | Scene | What you see |
 |---|---|---|
-| 0:00–0:25 | **News cold open** | Fall 2026 in the headlines: weather, delays, equipment, aging system, runway safety (credited broadcast excerpts) |
-| 0:25–1:20 | **The problem** | 74% of delays from weather; 4 h 39 m nationwide ground stop; 7,000+ flights delayed in a day; LaGuardia: *"A landing jet. A fire truck crossing. Both pilots were killed."* Then: *"They stack up."* |
-| 1:20–1:35 | **The turn** | *"What if you could see the next crisis before it happens?"* over a storm cell |
-| 1:35–2:00 | **Skyfork** | Title: *See every future · Prove every plan · Choose the safe one*; the airport and one shared picture |
-| 2:00–2:18 | **Weather agent** | 58 dBZ core, tops FL380, 25 kt; reaches final 4R in 14 min |
-| 2:18–2:28 | **Traffic agent** | LIBBY hold with fuel per aircraft |
-| 2:28–2:43 | **Surface agent** | 4L closed; RESCUE 35 crossing 4R with LYRA 509 on final; held short with 38 s to spare |
-| 2:43–3:00 | **Chaos agent** | Candidate crises with likelihoods; ORION 1204 MAYDAY, 22 min of fuel |
-| 3:00–3:08 | **Rescue agents** | Plans A, B and C |
-| 3:08–3:28 | **Physics referee** | Plan A replayed at 40×: 4.8 → 2.1 nm; rejected |
-| 3:28–3:48 | **Parallel futures** | Nine storm futures: B 8/9, C 9/9; trade-off table |
-| 3:48–3:58 | **Recommendation** | Four steps, confidence 0.91; *"The controller decides."* |
-| 3:58–4:18 | **Training mode** | Trainee #07 clears NOVA 412; debrief 68/100; next scenario: separation in weather |
-| 4:18–4:33 | **Under the hood** | *"Gemini agents propose. BlueSky decides."* |
-| 4:33–4:59 | **Close** | *"Storms will keep coming. Equipment will keep aging. See it early. Practice it often."* Skyfork · See every future. Then fly the safe one. |
+| 0:00–0:19 | **News cold open** | Fall 2026 in headlines, fast cuts: storms, 7,200+ delays, a nationwide ground stop, an aging system, LaGuardia (short, credited excerpts) |
+| 0:19–0:59 | **The problem** | 74% of delays from weather; 7,000+ flights delayed in a day; 4 h 39 m ground stop; LaGuardia; who it hits (44,000 flights a day, ~11,000 controllers, 1,500 short); *"They stack."* |
+| 0:59–1:10 | **Skyfork** | *See the next crisis before it happens. Prove the fix before anyone has to choose.* |
+| 1:10–1:19 | **One shared picture** | The 3D airport builds; radar on the left, the Gemini agent team on the right |
+| 1:19–1:35 | **Weather agent** | 58 dBZ, tops FL380, 040° at 25 kt; 14 minutes to final 4R |
+| 1:35–1:53 | **Traffic agent** | The LIBBY stack with fuel against reserve; an approach radio call with live waveform |
+| 1:53–2:10 | **Surface agent** | 4L closed; fire truck crossing 4R with a jet on final; flagged 38 s out; *"Rescue 35, hold short!"* |
+| 2:10–2:25 | **Chaos agent** | Real candidate crises (0.85 … 0.15); fuel emergency injected; MAYDAY call |
+| 2:25–2:33 | **Rescue agents** | Plans A, B, C drawn over the airspace |
+| 2:33–2:52 | **Physics referee** | BlueSky: A rejected (storm cell 130 s / 40 s / 100 s), C rejected (0.49 nm) |
+| 2:52–3:00 | **Parallel futures** | Plan B flown in nine storm futures: 9 / 9 |
+| 3:00–3:12 | **Recommendation** | ORION1204 lands T+5.5 with 16.5 min of fuel; *"The controller decides."* |
+| 3:12–3:30 | **The real run** | Screen recording of `run_demo.py`, sped up, with the result lines highlighted; 83 s end to end |
+| 3:30–3:43 | **Training mode** | Trainee clears NOVA 412 in the same crisis; debrief 68/100; next scenario from the weakest skill (concept) |
+| 3:43–3:59 | **What is new + impact** | Today's tools warn; Skyfork proves the fix. Fewer delays, safer runways, faster training |
+| 3:59–4:08 | **Under the hood** | *Gemini agents propose. BlueSky decides.* |
+| 4:08–4:23 | **Close** | *See it early. Practice it often.* Skyfork · See every future. Then fly the safe one. |
 
-**How it was made:** everything is code. A web page draws each frame as a function of time (three.js for the 3D world, HTML canvas for the interface), a headless browser captures 30 frames a second, and ffmpeg joins them with narration (Kokoro TTS, checked with Whisper) and an original score. Only the news excerpts were not generated.
+**How it was made:** everything is code. Two web pages draw each frame as a function of time on an HTML canvas (an editorial page for the problem and the run, and Varnika's illustrated 3D airport with a dark controller interface for the demo); a headless browser captures 30 frames a second; ffmpeg joins them with the narration (Kokoro TTS, checked with Whisper speech recognition), synthetic radio calls and an original score. Only the news excerpts and the screen recording were not generated.
 
 ---
 
@@ -609,14 +623,11 @@ flowchart LR
 
 | Real and sourced | Illustrative (prototype scenario) |
 |---|---|
-| The live run in [`prototype/`](prototype/): Gemini plans flown and scored in BlueSky |  |
-| The facts in [The problem](#the-problem) | The Newark storm scenario |
-| The news excerpts (short and credited) | All callsigns (NOVA 412, SKY 214, KESTREL 88, VEGA 31, ORION 1204, LYRA 509, RESCUE 35) |
-| BlueSky, OpenSky, NOAA and Gemini as real tools and data sources | The LIBBY hold and the 14-minute projection |
-| | Plan A 2.1 nm · Plan B 3.7 nm, 8/9 · Plan C 5.1 nm, 9/9 |
-| | The chaos likelihoods, the recommendation and its 0.91 confidence |
-| | Trainee #07 and the 68/100 debrief |
-| | The 3D airport (stylised) and the radio voices (synthetic) |
+| The live run in [`prototype/`](prototype/) and everything the video shows from it: the chaos likelihoods, Plans A, B and C, both rejections, Plan B's 9 / 9, the landing times and fuel, the advice, the 83 s run | The Newark storm scenario and its geometry (a prototype scenario, not live data yet) |
+| The facts in [The problem](#the-problem) | All callsigns (NOVA 412, SKY 214, KESTREL 88, VEGA 31, ORION 1204, LYRA 509, RESCUE 35) |
+| The news excerpts (short and credited) | The runway-incursion beat (4L closure, RESCUE 35 and LYRA 509, the 38 s countdown) |
+| BlueSky, OpenAP, OpenSky, NOAA and Gemini as real tools and data sources | Trainee #07, the 68/100 debrief and the training loop (a concept, not built yet) |
+| | The 3D airport (stylised), the aircraft paths drawn on it, and the radio voices (synthetic) |
 
 The LaGuardia controller audio and wreck close-ups were left out of the video on purpose, out of respect for the two pilots who died.
 
